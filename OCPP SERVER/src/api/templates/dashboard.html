@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <h1>OCPP 1.6J Control Plane</h1>
+      <p>Live view of connected chargers, sessions, and telemetry intake.</p>
+    </section>
+
+    <section class="kpis">
+      <article class="card">
+        <span>Connected CPs</span>
+        <strong>{{ online_count }}</strong>
+      </article>
+      <article class="card">
+        <span>WebSocket Links</span>
+        <strong>{{ ws_connections }}</strong>
+      </article>
+      <article class="card">
+        <span>Active Sessions</span>
+        <strong>{{ active_sessions }}</strong>
+      </article>
+      <article class="card">
+        <span>Status Events</span>
+        <strong>{{ status_events }}</strong>
+      </article>
+      <article class="card">
+        <span>Meter Samples</span>
+        <strong>{{ meter_samples }}</strong>
+      </article>
+    </section>
+
+    <section class="table-wrap">
+      <header>
+        <h2>Charge Points</h2>
+      </header>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vendor</th>
+            <th>Model</th>
+            <th>Firmware</th>
+            <th>Status</th>
+            <th>Last Seen (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cp in charge_points %}
+          <tr>
+            <td>{{ cp.id }}</td>
+            <td>{{ cp.vendor or '-' }}</td>
+            <td>{{ cp.model or '-' }}</td>
+            <td>{{ cp.firmware_version or '-' }}</td>
+            <td>
+              <span class="pill {{ cp.connection_status.value }}">
+                {{ cp.connection_status.value }}
+              </span>
+            </td>
+            <td>{{ cp.last_seen_at.isoformat() }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="empty">No charge points registered yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
